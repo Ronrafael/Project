@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="Project.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:Project"
+    xmlns:viewmodels="clr-namespace:Project.ViewModels"
+    Title="WanderVibe"
+    x:DataType="viewmodels:AppShellViewModel"
+    Shell.BackgroundColor="#0F172A"
+    Shell.ForegroundColor="White"
+    Shell.TabBarBackgroundColor="#0F172A"
+    Shell.TabBarForegroundColor="#F97316"
+    Shell.TabBarTitleColor="#F97316"
+    Shell.TabBarUnselectedColor="#94A3B8"
+    Shell.TitleColor="White">
+
+    <!--  סרגל עליון (התנתקות + Admin)  -->
+    <Shell.TitleView>
+        <Grid
+            Padding="6,0,12,0"
+            ColumnDefinitions="*,Auto"
+            VerticalOptions="Center">
+            <Label
+                FontAttributes="Bold"
+                FontSize="20"
+                Text="✈️ WanderVibe"
+                TextColor="White"
+                VerticalOptions="Center" />
+
+            <HorizontalStackLayout
+                Grid.Column="1"
+                Spacing="8"
+                VerticalOptions="Center">
+                <Button
+                    Padding="8,4"
+                    BackgroundColor="#1E293B"
+                    CornerRadius="10"
+                    FontFamily="MaterialIcons"
+                    FontSize="20"
+                    HeightRequest="36"
+                    IsVisible="{Binding IsAdmin}"
+                    Text="&#xf02e;"
+                    TextColor="#F97316" />
+
+                <Button
+                    Padding="8,4"
+                    BackgroundColor="#1E293B"
+                    Command="{Binding LogoutCommand}"
+                    CornerRadius="10"
+                    FontFamily="MaterialIcons"
+                    FontSize="20"
+                    HeightRequest="36"
+                    Text="&#xe9ba;"
+                    TextColor="#CBD5E1" />
+            </HorizontalStackLayout>
+        </Grid>
+    </Shell.TitleView>
+
+    <!--  תפריט לשוניות תחתון  -->
+    <TabBar>
+        <Tab Title="גילוי" Icon="home.png">
+            <ShellContent
+                Title="גילוי"
+                ContentTemplate="{DataTemplate local:MainPage}"
+                Icon="home.png"
+                Route="MainPage" />
+        </Tab>
+
+        <Tab Title="מסעדות וברים" Icon="clear_day.png">
+            <ShellContent
+                Title="מסעדות וברים"
+                ContentTemplate="{DataTemplate local:FirstPage}"
+                Icon="clear_day.png"
+                Route="FirstPage" />
+        </Tab>
+
+        <Tab Title="חיי לילה ואטרקציות" Icon="garden.png">
+            <ShellContent
+                Title="אטרקציות"
+                ContentTemplate="{DataTemplate local:SecondPage}"
+                Icon="garden.png"
+                Route="SecondPage" />
+        </Tab>
+    </TabBar>
+
+</Shell>

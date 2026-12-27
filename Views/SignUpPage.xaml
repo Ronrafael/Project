@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="Project.Views.SignUpPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+    xmlns:viewmodels="clr-namespace:Project.ViewModels"
+    Title="הרשמה"
+    x:DataType="viewmodels:SignUpViewModel"
+    FlowDirection="RightToLeft"
+    NavigationPage.HasNavigationBar="False">
+
+    <ContentPage.Resources>
+        <Style x:Key="InvalidEntryStyle" TargetType="Entry">
+            <Setter Property="TextColor" Value="#FB7185" />
+        </Style>
+        <Style x:Key="ValidEntryStyle" TargetType="Entry">
+            <Setter Property="TextColor" Value="White" />
+        </Style>
+    </ContentPage.Resources>
+
+    <ContentPage.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Offset="0.0" Color="#0F172A" />
+            <GradientStop Offset="0.55" Color="#1E293B" />
+            <GradientStop Offset="1.0" Color="#0C4A6E" />
+        </LinearGradientBrush>
+    </ContentPage.Background>
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="26,35,26,30"
+            Spacing="18"
+            VerticalOptions="Center">
+
+            <!--  כותרת  -->
+            <VerticalStackLayout HorizontalOptions="Center" Spacing="6">
+                <Label
+                    FontSize="38"
+                    HorizontalTextAlignment="Center"
+                    Text="🌍" />
+                <Label
+                    FontAttributes="Bold"
+                    FontSize="26"
+                    HorizontalTextAlignment="Center"
+                    Text="יצירת חשבון חדש"
+                    TextColor="White" />
+                <Label
+                    FontSize="14"
+                    HorizontalTextAlignment="Center"
+                    Text="גלה ברים, מסעדות ואטרקציות מסביב לעולם"
+                    TextColor="#94A3B8" />
+            </VerticalStackLayout>
+
+            <!--  כרטיסיית טופס הרשמה  -->
+            <Border
+                Padding="20"
+                BackgroundColor="#1E293B"
+                Stroke="#334155"
+                StrokeShape="RoundRectangle 20"
+                StrokeThickness="1">
+                <VerticalStackLayout Spacing="12">
+
+                    <!--  שם פרטי  -->
+                    <Border
+                        Padding="12,5"
+                        BackgroundColor="#0F172A"
+                        Stroke="#334155"
+                        StrokeShape="RoundRectangle 12"
+                        StrokeThickness="1">
+                        <Entry
+                            BackgroundColor="Transparent"
+                            FontSize="16"
+                            Placeholder="שם פרטי"
+                            PlaceholderColor="#64748B"
+                            Text="{Binding FirstName}"
+                            TextColor="White" />
+                    </Border>
+
+                    <!--  שם משפחה  -->
+                    <Border
+                        Padding="12,5"
+                        BackgroundColor="#0F172A"
+                        Stroke="#334155"
+                        StrokeShape="RoundRectangle 12"
+                        StrokeThickness="1">
+                        <Entry
+                            BackgroundColor="Transparent"
+                            FontSize="16"
+                            Placeholder="שם משפחה"
+                            PlaceholderColor="#64748B"
+                            Text="{Binding LastName}"
+                            TextColor="White" />
+                    </Border>
+
+                    <!--  דוא"ל עם ולידציה  -->
+                    <Border
+                        Padding="12,5"
+                        BackgroundColor="#0F172A"
+                        Stroke="#334155"
+                        StrokeShape="RoundRectangle 12"
+                        StrokeThickness="1">
+                        <Entry
+                            BackgroundColor="Transparent"
+                            FontSize="16"
+                            Keyboard="Email"
+                            Placeholder="אימייל"
+                            PlaceholderColor="#64748B"
+                            Text="{Binding UserEmail}"
+                            TextColor="White">
+                            <Entry.Behaviors>
+                                <toolkit:EmailValidationBehavior
+                                    Flags="ValidateOnValueChanged"
+                                    InvalidStyle="{StaticResource InvalidEntryStyle}"
+                                    ValidStyle="{StaticResource ValidEntryStyle}" />
+                            </Entry.Behaviors>
+                        </Entry>
+                    </Border>
+
+                    <!--  סיסמה  -->
+                    <Border
+                        Padding="12,5,6,5"
+                        BackgroundColor="#0F172A"
+                        Stroke="#334155"
+                        StrokeShape="RoundRectangle 12"
+                        StrokeThickness="1">
+                        <Grid ColumnDefinitions="*,Auto" VerticalOptions="Center">
+                            <Entry
+                                BackgroundColor="Transparent"
+                                FontSize="16"
+                                IsPassword="{Binding EntryAsPassword}"
+                                Placeholder="סיסמה (לפחות 6 תווים)"
+                                PlaceholderColor="#64748B"
+                                Text="{Binding UserPassword}"
+                                TextColor="White"
+                                VerticalOptions="Center" />
+                            <Button
+                                Grid.Column="1"
+                                Padding="6,0"
+                                BackgroundColor="Transparent"
+                                Command="{Binding ShowPasswordCommand}"
+                                FontFamily="MaterialIcons"
+                                FontSize="22"
+                                Text="{Binding PasswordIconCode}"
+                                TextColor="#94A3B8"
+                                VerticalOptions="Center" />
+                        </Grid>
+                    </Border>
+
+                    <!--  מספר נייד  -->
+                    <Border
+                        Padding="12,5"
+                        BackgroundColor="#0F172A"
+                        Stroke="#334155"
+                        StrokeShape="RoundRectangle 12"
+                        StrokeThickness="1">
+                        <Entry
+                            BackgroundColor="Transparent"
+                            FontSize="16"
+                            Keyboard="Telephone"
+                            Placeholder="נייד (10 ספרות)"
+                            PlaceholderColor="#64748B"
+                            Text="{Binding Mobile}"
+                            TextColor="White" />
+                    </Border>
+
+                    <!--  כפתור הרשמה  -->
+                    <Button
+                        Margin="0,8,0,0"
+                        BackgroundColor="#F97316"
+                        Command="{Binding SignUpCommand}"
+                        CornerRadius="12"
+                        FontAttributes="Bold"
+                        FontSize="17"
+                        HeightRequest="52"
+                        Text="הרשמה"
+                        TextColor="White" />
+
+                </VerticalStackLayout>
+            </Border>
+
+            <!--  חזרה להתחברות  -->
+            <HorizontalStackLayout HorizontalOptions="Center" Spacing="4">
+                <Label
+                    FontSize="15"
+                    Text="כבר יש לך חשבון?"
+                    TextColor="#CBD5E1"
+                    VerticalOptions="Center" />
+                <Button
+                    Padding="4,0"
+                    BackgroundColor="Transparent"
+                    Command="{Binding GoToSignInCommand}"
+                    FontAttributes="Bold"
+                    FontSize="15"
+                    Text="התחברות"
+                    TextColor="#38BDF8" />
+            </HorizontalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="Project.FirstPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="מסעדות וברים"
+    BackgroundColor="#F1F5F9"
+    FlowDirection="RightToLeft">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="18,16,18,24" Spacing="16">
+
+            <Label
+                FontAttributes="Bold"
+                FontSize="22"
+                Text="🍽️ מסעדות וברים מומלצים"
+                TextColor="#0F172A" />
+
+            <!--  La Boqueria Tapas  -->
+            <Border
+                Padding="16"
+                BackgroundColor="White"
+                Stroke="#E2E8F0"
+                StrokeShape="RoundRectangle 16"
+                StrokeThickness="1">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer CommandParameter="boqueria" Tapped="OnPlaceTapped" />
+                </Border.GestureRecognizers>
+                <VerticalStackLayout Spacing="6">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label
+                            FontAttributes="Bold"
+                            FontSize="18"
+                            Text="La Boqueria Tapas"
+                            TextColor="#0F172A" />
+                        <Label
+                            Grid.Column="1"
+                            FontAttributes="Bold"
+                            FontSize="13"
+                            Text="ברצלונה"
+                            TextColor="#0284C7"
+                            VerticalOptions="Center" />
+                    </Grid>
+                    <Label
+                        FontSize="14"
+                        Text="שוק אוכל צבעוני עם מנות ים תיכוניות טריות ואווירה תוססת לאורך כל היום."
+                        TextColor="#475569" />
+                    <Label
+                        FontAttributes="Bold"
+                        FontSize="13"
+                        Text="מחיר: €15–€30 לאדם  •  פתוח עד 22:30"
+                        TextColor="#F97316" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!--  Sky Bar Oriente  -->
+            <Border
+                Padding="16"
+                BackgroundColor="White"
+                Stroke="#E2E8F0"
+                StrokeShape="RoundRectangle 16"
+                StrokeThickness="1">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer CommandParameter="sky_bar" Tapped="OnPlaceTapped" />
+                </Border.GestureRecognizers>
+                <VerticalStackLayout Spacing="6">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label
+                            FontAttributes="Bold"
+                            FontSize="18"
+                            Text="Sky Bar Oriente"
+                            TextColor="#0F172A" />
+                        <Label
+                            Grid.Column="1"
+                            FontAttributes="Bold"
+                            FontSize="13"
+                            Text="ליסבון"
+                            TextColor="#0284C7"
+                            VerticalOptions="Center" />
+                    </Grid>
+                    <Label
+                        FontSize="14"
+                        Text="בר על הגג עם נוף פנורמי לשקיעה מעל הנהר ומוזיקה שקטה."
+                        TextColor="#475569" />
+                    <Label
+                        FontAttributes="Bold"
+                        FontSize="13"
+                        Text="מחיר: €30–€50 לאדם  •  פתוח עד 01:00"
+                        TextColor="#F97316" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!--  Da Enzo al 29  -->
+            <Border
+                Padding="16"
+                BackgroundColor="White"
+                Stroke="#E2E8F0"
+                StrokeShape="RoundRectangle 16"
+                StrokeThickness="1">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer CommandParameter="da_enzo" Tapped="OnPlaceTapped" />
+                </Border.GestureRecognizers>
+                <VerticalStackLayout Spacing="6">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label
+                            FontAttributes="Bold"
+                            FontSize="18"
+                            Text="Da Enzo al 29"
+                            TextColor="#0F172A" />
+                        <Label
+                            Grid.Column="1"
+                            FontAttributes="Bold"
+                            FontSize="13"
+                            Text="רומא"
+                            TextColor="#0284C7"
+                            VerticalOptions="Center" />
+                    </Grid>
+                    <Label
+                        FontSize="14"
+                        Text="פסטה עבודת יד ומנות רומאיות קלאסיות בלב שכונת טרסטוורה."
+                        TextColor="#475569" />
+                    <Label
+                        FontAttributes="Bold"
+                        FontSize="13"
+                        Text="מחיר: €18–€32 לאדם  •  פתוח עד 23:00"
+                        TextColor="#F97316" />
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

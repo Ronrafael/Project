@@ -1,0 +1,196 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="Project.MainPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="גילוי"
+    BackgroundColor="#F1F5F9"
+    FlowDirection="RightToLeft">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="18,16,18,24" Spacing="18">
+
+            <!--  כרטיס פתיחה  -->
+            <Border
+                Padding="22"
+                StrokeShape="RoundRectangle 20"
+                StrokeThickness="0">
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Offset="0.0" Color="#0F172A" />
+                        <GradientStop Offset="1.0" Color="#0284C7" />
+                    </LinearGradientBrush>
+                </Border.Background>
+                <VerticalStackLayout Spacing="8">
+                    <Label
+                        FontAttributes="Bold"
+                        FontSize="24"
+                        Text="לאן יוצאים הערב? 🌍"
+                        TextColor="White" />
+                    <Label
+                        FontSize="14"
+                        Text="לחץ על כל מקום כדי לראות תמונה ופרטים נוספים"
+                        TextColor="#E2E8F0" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Label
+                FontAttributes="Bold"
+                FontSize="19"
+                Text="יעדים פופולריים עכשיו"
+                TextColor="#0F172A" />
+
+            <!--  כרטיס יעד 1  -->
+            <Border
+                Padding="16"
+                BackgroundColor="White"
+                Stroke="#E2E8F0"
+                StrokeShape="RoundRectangle 16"
+                StrokeThickness="1">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer CommandParameter="el_born" Tapped="OnPlaceTapped" />
+                </Border.GestureRecognizers>
+                <Grid
+                    ColumnDefinitions="Auto,*,Auto"
+                    ColumnSpacing="14"
+                    VerticalOptions="Center">
+                    <Label
+                        FontSize="30"
+                        Text="🇪🇸"
+                        VerticalOptions="Center" />
+                    <VerticalStackLayout Grid.Column="1" Spacing="3">
+                        <Label
+                            FontAttributes="Bold"
+                            FontSize="17"
+                            Text="ברצלונה — El Born"
+                            TextColor="#0F172A" />
+                        <Label
+                            FontSize="13"
+                            Text="טאפאס ברים, מוזיקה חיה ורחובות היסטוריים"
+                            TextColor="#64748B" />
+                        <Label
+                            FontAttributes="Bold"
+                            FontSize="13"
+                            Text="מחיר ממוצע: €25–€40 לאדם"
+                            TextColor="#F97316" />
+                    </VerticalStackLayout>
+                    <Border
+                        Grid.Column="2"
+                        Padding="8,4"
+                        BackgroundColor="#FFF7ED"
+                        StrokeShape="RoundRectangle 8"
+                        StrokeThickness="0"
+                        VerticalOptions="Center">
+                        <Label
+                            FontAttributes="Bold"
+                            FontSize="13"
+                            Text="⭐ 4.9"
+                            TextColor="#EA580C" />
+                    </Border>
+                </Grid>
+            </Border>
+
+            <!--  כרטיס יעד 2  -->
+            <Border
+                Padding="16"
+                BackgroundColor="White"
+                Stroke="#E2E8F0"
+                StrokeShape="RoundRectangle 16"
+                StrokeThickness="1">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer CommandParameter="bairro_alto" Tapped="OnPlaceTapped" />
+                </Border.GestureRecognizers>
+                <Grid
+                    ColumnDefinitions="Auto,*,Auto"
+                    ColumnSpacing="14"
+                    VerticalOptions="Center">
+                    <Label
+                        FontSize="30"
+                        Text="🇵🇹"
+                        VerticalOptions="Center" />
+                    <VerticalStackLayout Grid.Column="1" Spacing="3">
+                        <Label
+                            FontAttributes="Bold"
+                            FontSize="17"
+                            Text="ליסבון — Bairro Alto"
+                            TextColor="#0F172A" />
+                        <Label
+                            FontSize="13"
+                            Text="רופטופים עם נוף לים וברים קטנים בכל פינה"
+                            TextColor="#64748B" />
+                        <Label
+                            FontAttributes="Bold"
+                            FontSize="13"
+                            Text="מחיר ממוצע: €20–€35 לאדם"
+                            TextColor="#F97316" />
+                    </VerticalStackLayout>
+                    <Border
+                        Grid.Column="2"
+                        Padding="8,4"
+                        BackgroundColor="#FFF7ED"
+                        StrokeShape="RoundRectangle 8"
+                        StrokeThickness="0"
+                        VerticalOptions="Center">
+                        <Label
+                            FontAttributes="Bold"
+                            FontSize="13"
+                            Text="⭐ 4.8"
+                            TextColor="#EA580C" />
+                    </Border>
+                </Grid>
+            </Border>
+
+            <!--  כרטיס יעד 3  -->
+            <Border
+                Padding="16"
+                BackgroundColor="White"
+                Stroke="#E2E8F0"
+                StrokeShape="RoundRectangle 16"
+                StrokeThickness="1">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer CommandParameter="trastevere" Tapped="OnPlaceTapped" />
+                </Border.GestureRecognizers>
+                <Grid
+                    ColumnDefinitions="Auto,*,Auto"
+                    ColumnSpacing="14"
+                    VerticalOptions="Center">
+                    <Label
+                        FontSize="30"
+                        Text="🇮🇹"
+                        VerticalOptions="Center" />
+                    <VerticalStackLayout Grid.Column="1" Spacing="3">
+                        <Label
+                            FontAttributes="Bold"
+                            FontSize="17"
+                            Text="רומא — Trastevere"
+                            TextColor="#0F172A" />
+                        <Label
+                            FontSize="13"
+                            Text="מסעדות איטלקיות אותנטיות ואווירת ערב קסומה"
+                            TextColor="#64748B" />
+                        <Label
+                            FontAttributes="Bold"
+                            FontSize="13"
+                            Text="מחיר ממוצע: €20–€35 לאדם"
+                            TextColor="#F97316" />
+                    </VerticalStackLayout>
+                    <Border
+                        Grid.Column="2"
+                        Padding="8,4"
+                        BackgroundColor="#FFF7ED"
+                        StrokeShape="RoundRectangle 8"
+                        StrokeThickness="0"
+                        VerticalOptions="Center">
+                        <Label
+                            FontAttributes="Bold"
+                            FontSize="13"
+                            Text="⭐ 4.9"
+                            TextColor="#EA580C" />
+                    </Border>
+                </Grid>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

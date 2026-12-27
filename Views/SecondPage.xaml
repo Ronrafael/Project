@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="Project.SecondPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="אטרקציות"
+    BackgroundColor="#F1F5F9"
+    FlowDirection="RightToLeft">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="18,16,18,24" Spacing="16">
+
+            <Label
+                FontAttributes="Bold"
+                FontSize="22"
+                Text="🎭 אטרקציות ובילויים בערב"
+                TextColor="#0F172A" />
+
+            <!--  מזרקת הקסם במונז'ואיק  -->
+            <Border
+                Padding="16"
+                BackgroundColor="White"
+                Stroke="#E2E8F0"
+                StrokeShape="RoundRectangle 16"
+                StrokeThickness="1">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer CommandParameter="montjuic" Tapped="OnPlaceTapped" />
+                </Border.GestureRecognizers>
+                <VerticalStackLayout Spacing="6">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label
+                            FontAttributes="Bold"
+                            FontSize="18"
+                            Text="מזרקת הקסם במונז'ואיק"
+                            TextColor="#0F172A" />
+                        <Label
+                            Grid.Column="1"
+                            FontAttributes="Bold"
+                            FontSize="13"
+                            Text="ברצלונה"
+                            TextColor="#0284C7"
+                            VerticalOptions="Center" />
+                    </Grid>
+                    <Label
+                        FontSize="14"
+                        Text="מופע אורות, מים ומוזיקה מרהיב בערב — הכניסה חופשית."
+                        TextColor="#475569" />
+                    <Label
+                        FontAttributes="Bold"
+                        FontSize="13"
+                        Text="מחיר: חינם  •  מתאים לכל המשפחה"
+                        TextColor="#10B981" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!--  שייט שקיעה בנהר הטז'ו  -->
+            <Border
+                Padding="16"
+                BackgroundColor="White"
+                Stroke="#E2E8F0"
+                StrokeShape="RoundRectangle 16"
+                StrokeThickness="1">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer CommandParameter="tagus_cruise" Tapped="OnPlaceTapped" />
+                </Border.GestureRecognizers>
+                <VerticalStackLayout Spacing="6">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label
+                            FontAttributes="Bold"
+                            FontSize="18"
+                            Text="שייט שקיעה בנהר הטז'ו"
+                            TextColor="#0F172A" />
+                        <Label
+                            Grid.Column="1"
+                            FontAttributes="Bold"
+                            FontSize="13"
+                            Text="ליסבון"
+                            TextColor="#0284C7"
+                            VerticalOptions="Center" />
+                    </Grid>
+                    <Label
+                        FontSize="14"
+                        Text="שייט רגוע לאורך קו החוף ומתחת לגשר 25 באפריל בשעות הזהב."
+                        TextColor="#475569" />
+                    <Label
+                        FontAttributes="Bold"
+                        FontSize="13"
+                        Text="מחיר: €28 לאדם  •  משך: כשעה וחצי"
+                        TextColor="#F97316" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!--  סיור לילה בקולוסיאום  -->
+            <Border
+                Padding="16"
+                BackgroundColor="White"
+                Stroke="#E2E8F0"
+                StrokeShape="RoundRectangle 16"
+                StrokeThickness="1">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer CommandParameter="colosseum_night" Tapped="OnPlaceTapped" />
+                </Border.GestureRecognizers>
+                <VerticalStackLayout Spacing="6">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label
+                            FontAttributes="Bold"
+                            FontSize="18"
+                            Text="סיור לילה בקולוסיאום"
+                            TextColor="#0F172A" />
+                        <Label
+                            Grid.Column="1"
+                            FontAttributes="Bold"
+                            FontSize="13"
+                            Text="רומא"
+                            TextColor="#0284C7"
+                            VerticalOptions="Center" />
+                    </Grid>
+                    <Label
+                        FontSize="14"
+                        Text="הליכה קסומה סביב האתרים ההיסטוריים כשהם מוארים בלילה."
+                        TextColor="#475569" />
+                    <Label
+                        FontAttributes="Bold"
+                        FontSize="13"
+                        Text="מחיר: €35 לאדם  •  דירוג 4.9"
+                        TextColor="#F97316" />
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="Project.PlacePreviewPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    BackgroundColor="#0F172A"
+    FlowDirection="RightToLeft">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20,36,20,24" Spacing="18">
+
+            <!--  כרטיסיית התמונה  -->
+            <Border
+                BackgroundColor="#1E293B"
+                HeightRequest="260"
+                StrokeShape="RoundRectangle 20"
+                StrokeThickness="0">
+                <Image x:Name="PlaceImage" Aspect="AspectFill" />
+            </Border>
+
+            <!--  פרטי המקום  -->
+            <Border
+                Padding="20"
+                BackgroundColor="#1E293B"
+                Stroke="#334155"
+                StrokeShape="RoundRectangle 18"
+                StrokeThickness="1">
+                <VerticalStackLayout Spacing="10">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label
+                            x:Name="TitleLabel"
+                            FontAttributes="Bold"
+                            FontSize="22"
+                            TextColor="White" />
+                        <Label
+                            x:Name="CityLabel"
+                            Grid.Column="1"
+                            FontAttributes="Bold"
+                            FontSize="14"
+                            TextColor="#38BDF8"
+                            VerticalOptions="Center" />
+                    </Grid>
+
+                    <Border
+                        Padding="10,5"
+                        BackgroundColor="#FFF7ED"
+                        HorizontalOptions="Start"
+                        StrokeShape="RoundRectangle 10"
+                        StrokeThickness="0">
+                        <Label
+                            x:Name="PriceLabel"
+                            FontAttributes="Bold"
+                            FontSize="14"
+                            TextColor="#EA580C" />
+                    </Border>
+
+                    <Label
+                        x:Name="DescriptionLabel"
+                        FontSize="15"
+                        LineHeight="1.35"
+                        TextColor="#CBD5E1" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!--  כפתור סגירה  -->
+            <Button
+                BackgroundColor="#F97316"
+                Clicked="OnCloseClicked"
+                CornerRadius="12"
+                FontAttributes="Bold"
+                FontSize="16"
+                HeightRequest="50"
+                Text="סגירה"
+                TextColor="White" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
